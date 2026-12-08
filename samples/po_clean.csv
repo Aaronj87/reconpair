@@ -1,0 +1,10 @@
+vendor,Northgate Industrial Supply
+document_number,PO-5002
+date,2026-11-18
+item_code,description,quantity,unit_price,line_total
+CPL-410,Coupling,8,12.50,100.00
+VLV-220,Gate valve,4,45.00,180.00
+subtotal,280.00
+freight,20.00
+tax,16.80
+total,316.80

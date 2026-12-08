@@ -1,0 +1,22 @@
+[
+  "tests/test_causes.py::test_invoice_total_that_does_not_add_up",
+  "tests/test_causes.py::test_round_number_total_difference_suggests_a_fee",
+  "tests/test_causes.py::test_tax_on_wrong_base_is_explained",
+  "tests/test_compare.py::test_clean_pair_has_zero_mismatches",
+  "tests/test_compare.py::test_description_matching_without_codes",
+  "tests/test_compare.py::test_every_sample_mismatch_has_source_lines",
+  "tests/test_compare.py::test_line_total_math_error",
+  "tests/test_compare.py::test_missing_and_extra_lines",
+  "tests/test_compare.py::test_sample_mismatch_details_and_causes",
+  "tests/test_compare.py::test_sample_pair_finds_exactly_three_planted_mismatches",
+  "tests/test_compare.py::test_sample_total_difference_is_explained_not_flagged",
+  "tests/test_duplicates.py::test_exact_duplicate_same_vendor_and_number",
+  "tests/test_duplicates.py::test_history_persists_between_runs",
+  "tests/test_duplicates.py::test_no_duplicate_for_different_invoice",
+  "tests/test_duplicates.py::test_possible_duplicate_same_total_and_date_new_number",
+  "tests/test_export.py::test_csv_export_matches_review_data",
+  "tests/test_export.py::test_pdf_summary_is_a_real_pdf",
+  "tests/test_extract.py::test_extract_pdf_round_trip",
+  "tests/test_extract.py::test_extract_sample_invoice_csv",
+  "tests/test_extract.py::test_extract_sample_po_csv"
+]

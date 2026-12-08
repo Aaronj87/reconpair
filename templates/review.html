@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReconPair: review mismatches</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 980px; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: top; font-size: 0.92rem; }
+  th { background: #f2f2f2; }
+  .dup { border: 2px solid #b00020; background: #fdf0f0; border-radius: 8px; padding: 0.8rem 1rem; margin-top: 1rem; }
+  .note { background: #f6f8fa; border: 1px solid #ddd; border-radius: 8px; padding: 0.6rem 1rem; margin-top: 1rem; }
+  .src { display: none; background: #fffbe6; border: 1px solid #e0d48a; padding: 0.5rem; margin-top: 0.4rem; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; }
+  button, .btn { padding: 0.45rem 0.9rem; cursor: pointer; }
+  .exports { margin-top: 1.5rem; }
+  a { color: #0b5cad; }
+</style>
+<script>
+function toggleSource(id) {
+  var el = document.getElementById(id);
+  el.style.display = (el.style.display === "block") ? "none" : "block";
+}
+</script>
+</head>
+<body>
+<h1>Review: invoice {{ result.invoice.number }} against PO {{ result.po.number }}</h1>
+<p>Vendor: {{ result.invoice.vendor }} &nbsp;|&nbsp;
+Invoice total: {{ result.invoice.total }} &nbsp;|&nbsp; PO total: {{ result.po.total }} &nbsp;|&nbsp;
+Mismatches: <strong>{{ result.mismatches|length }}</strong></p>
+
+{% for warning in result.duplicates %}
+<div class="dup"><strong>Duplicate warning ({{ warning.type }}):</strong> {{ warning.message }}</div>
+{% endfor %}
+
+{% if not result.mismatches %}
+<div class="note">No mismatches found. The invoice matches the PO.</div>
+{% endif %}
+
+<form method="post" action="/export/{{ check_id }}">
+<table>
+  <tr>
+    <th>Type</th><th>Item</th><th>Invoice</th><th>PO</th><th>Difference</th>
+    <th>Likely cause</th><th>Source lines</th><th>Your review</th>
+  </tr>
+  {% for m in result.mismatches %}
+  <tr>
+    <td>{{ m.kind }}</td>
+    <td>{{ m.item_code }}<br>{{ m.description }}</td>
+    <td>{{ m.invoice_value }}</td>
+    <td>{{ m.po_value }}</td>
+    <td>{{ m.difference }}</td>
+    <td>{{ m.explanation }}</td>
+    <td>
+      <button type="button" onclick="toggleSource('src{{ loop.index }}')">Show lines</button>
+      <div class="src" id="src{{ loop.index }}">{% if m.invoice_source_lines %}Invoice:
+{% for line in m.invoice_source_lines %}{{ line }}
+{% endfor %}{% endif %}{% if m.po_source_lines %}PO:
+{% for line in m.po_source_lines %}{{ line }}
+{% endfor %}{% endif %}</div>
+    </td>
+    <td>
+      <select name="status_{{ loop.index0 }}">
+        <option value="pending" {% if m.status == "pending" %}selected{% endif %}>Pending</option>
+        <option value="accepted" {% if m.status == "accepted" %}selected{% endif %}>Accept flag</option>
+        <option value="corrected" {% if m.status == "corrected" %}selected{% endif %}>Corrected</option>
+        <option value="dismissed" {% if m.status == "dismissed" %}selected{% endif %}>Dismiss</option>
+      </select>
+      <br>
+      <input type="text" name="corrected_{{ loop.index0 }}" placeholder="Corrected value" value="{{ m.corrected_value }}">
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% for note in result.notes %}
+<div class="note">{{ note }}</div>
+{% endfor %}
+
+<div class="exports">
+  <button type="submit" name="format" value="csv">Export reviewed results as CSV</button>
+  <button type="submit" name="format" value="pdf">Export one-page PDF summary</button>
+</div>
+</form>
+
+<p><a href="/">Check another pair</a></p>
+</body>
+</html>

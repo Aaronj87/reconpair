@@ -1,0 +1,12 @@
+vendor,Northgate Industrial Supply
+document_number,INV-1001
+date,2026-11-15
+po_number,PO-5001
+item_code,description,quantity,unit_price,line_total
+WDG-100,Steel widget,10,25.00,250.00
+BLT-200,Hex bolt kit,40,5.50,220.00
+GSK-300,"Gasket set, case of 6",6,10.00,60.00
+subtotal,530.00
+freight,60.00
+tax,31.80
+total,621.80
