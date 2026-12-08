@@ -9,9 +9,7 @@ It runs locally. No accounts, no cloud, no sending anything anywhere.
 
 > **A note on the name.** This project was renamed to **ReconPair** on
 > 2026-12-08. It was built under the descriptive working title "Invoice
-> and PO Mismatch Checker," and a name screen of 20 candidates found
-> ReconPair completely clear. See [NAME-SCREEN-2026-12-08.md](NAME-SCREEN-2026-12-08.md)
-> for the full findings.
+> and PO Mismatch Checker."
 
 ## Why this exists
 
@@ -95,14 +93,36 @@ python3 -m venv .venv
 
 ## Run it
 
-Web UI (upload, review, export):
+Web UI (upload, review, export). The launch script creates `.venv` if
+needed, installs the requirements, and starts the app:
+
+```bash
+bash run.sh
+```
+
+On Windows, use PowerShell:
+
+```powershell
+.\run.ps1
+```
+
+Or run the app directly after Setup:
 
 ```bash
 .venv/bin/python app.py
 ```
 
-Then open http://127.0.0.1:5000. The home page has a sample pair with three
-planted mismatches and a clean pair that should report zero.
+Then open http://127.0.0.1:5000. Running the app shows a web page titled
+ReconPair with an upload form for one invoice file and one purchase order
+file (PDF with a text layer, or CSV), a "Check for mismatches" button, and
+links to run a sample pair with three planted mismatches or a clean pair
+that should report zero. After a check, the review screen lists each flag
+with its likely cause explanation and a "Show lines" view of the source
+lines, and lets the reviewer mark flags before exporting.
+
+Windows note: `bash run.sh` also works in WSL or Git Bash. In native
+PowerShell, use `run.ps1` instead, which mirrors `run.sh` using a `.venv`
+created with `py -m venv` / `python -m venv`.
 
 Command line:
 
