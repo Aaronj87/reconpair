@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 data/history.json
 data/summary-*.pdf
+.env
+*.db
